@@ -19,7 +19,7 @@ flowchart LR
 
 | Layer | Database | What happens |
 |---|---|---|
-| Raw | `data/raw/` | 3 CSV files, 2.2 GB, loaded 1:1 |
+| Raw | `data/raw/` | 3 CSV files (33.9M pick records plus product and warehouse-section data), loaded 1:1 |
 | Staging | `obeta_staging` | Types fixed, picks joined with product data, invalid rows removed, KPIs calculated |
 | Production | `obeta_production` | Star schema with surrogate keys and foreign keys |
 | Reporting | `obeta_production.rpt_*` | Monthly summary tables, so Power BI loads in seconds |
