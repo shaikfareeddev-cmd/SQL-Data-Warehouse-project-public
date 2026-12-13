@@ -1,0 +1,45 @@
+table Product
+	lineageTag: deb10517-653c-2553-6417-5796ace3553f
+
+	column product_key
+		dataType: int64
+		isHidden
+		lineageTag: 3289adae-8170-300b-7b48-2b40057c5efc
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column product_id
+		dataType: string
+		lineageTag: 5da00aed-53cb-5b54-5450-af73b7ea6d8a
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_description
+		dataType: string
+		lineageTag: 8cbbc3e2-cea0-4f34-9164-1e7ac2f4e82f
+		summarizeBy: none
+		sourceColumn: product_description
+
+	column product_group
+		dataType: string
+		lineageTag: 9f0218b1-c3ba-4255-d71e-779a3f2ff95b
+		summarizeBy: none
+		sourceColumn: product_group
+
+	column warehouse_section
+		dataType: string
+		lineageTag: 907b47e0-51d3-c13a-d943-9f8f609a8525
+		summarizeBy: none
+		sourceColumn: warehouse_section
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database(MySqlServer, MySqlDatabase, [ReturnSingleDatabase=true]),
+				    Data = Source{[Schema=MySqlDatabase, Item="product"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"product_key", "product_id", "product_description", "product_group", "warehouse_section"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"product_key", Int64.Type}, {"product_id", type text}, {"product_description", type text}, {"product_group", type text}, {"warehouse_section", type text}})
+				in
+				    Typed
+

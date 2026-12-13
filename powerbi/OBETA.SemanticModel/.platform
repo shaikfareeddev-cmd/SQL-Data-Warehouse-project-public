@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "OBETA"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c15e653b-36af-4209-8204-c30cc589fc11"
+  }
+}

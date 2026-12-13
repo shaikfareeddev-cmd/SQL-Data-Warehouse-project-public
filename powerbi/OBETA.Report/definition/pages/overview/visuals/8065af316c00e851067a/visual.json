@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "8065af316c00e851067a",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "width": 232,
+    "height": 110
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pick Monthly"
+                    }
+                  },
+                  "Property": "Total Pick Volume"
+                }
+              },
+              "queryRef": "Pick Monthly.Total Pick Volume",
+              "nativeQueryRef": "Total Pick Volume"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

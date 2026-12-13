@@ -1,0 +1,10 @@
+expression MySqlServer = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e8e3812f-3489-410c-a963-133a7781d041
+
+	annotation PBI_ResultType = Text
+
+expression MySqlDatabase = "obeta_production" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0bc4e87d-ab80-4a70-82d6-447b7aaf160a
+
+	annotation PBI_ResultType = Text
+

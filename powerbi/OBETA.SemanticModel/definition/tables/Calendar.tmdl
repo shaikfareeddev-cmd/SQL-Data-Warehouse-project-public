@@ -1,0 +1,60 @@
+table Calendar
+	lineageTag: 8ff922bb-cd8a-d41c-dfc4-8d3c5163b2ab
+
+	column month_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: f3d52c1c-490f-09c5-603c-d8b5387512cd
+		summarizeBy: none
+		sourceColumn: month_start
+
+		variation Variation
+			isDefault
+			relationship: daa58181-6466-4004-9246-c211631658f7
+			defaultHierarchy: LocalDateTable_e8a61905-c4e3-43bb-9283-95cd4463d665.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		lineageTag: f259c124-5c59-6c5e-6ff4-0f2c1d4345cb
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: a4f28fb2-a569-1cc2-15cb-77aef328e286
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column Month
+		dataType: string
+		lineageTag: 087a54fc-392c-147e-7608-83d9304c45ad
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Month Number'
+		dataType: int64
+		lineageTag: 18434609-1f72-c61d-aa47-ce931b89e800
+		summarizeBy: sum
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database(MySqlServer, MySqlDatabase, [ReturnSingleDatabase=true]),
+				    Data = Source{[Schema=MySqlDatabase, Item="rpt_order_duration"]}[Data],
+				    Months = Table.Distinct(Table.SelectColumns(Data, {"month_start"})),
+				    Typed = Table.TransformColumnTypes(Months, {{"month_start", type date}}),
+				    AddYear = Table.AddColumn(Typed, "Year", each Date.Year([month_start]), Int64.Type),
+				    AddQuarter = Table.AddColumn(AddYear, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([month_start])), type text),
+				    AddMonth = Table.AddColumn(AddQuarter, "Month", each Date.ToText([month_start], "MMM", "en-US"), type text),
+				    AddMonthNo = Table.AddColumn(AddMonth, "Month Number", each Date.Month([month_start]), Int64.Type)
+				in
+				    AddMonthNo
+

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "9c744292d5f3c2ac6ec1",
+  "position": {
+    "x": 268,
+    "y": 20,
+    "z": 0,
+    "width": 232,
+    "height": 110
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pick Monthly"
+                    }
+                  },
+                  "Property": "Pick Lines"
+                }
+              },
+              "queryRef": "Pick Monthly.Pick Lines",
+              "nativeQueryRef": "Pick Lines"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

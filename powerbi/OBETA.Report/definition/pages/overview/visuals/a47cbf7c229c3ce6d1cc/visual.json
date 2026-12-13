@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "a47cbf7c229c3ce6d1cc",
+  "position": {
+    "x": 764,
+    "y": 20,
+    "z": 0,
+    "width": 232,
+    "height": 110
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Order Duration"
+                    }
+                  },
+                  "Property": "Avg Order Duration (min)"
+                }
+              },
+              "queryRef": "Order Duration.Avg Order Duration (min)",
+              "nativeQueryRef": "Avg Order Duration (min)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

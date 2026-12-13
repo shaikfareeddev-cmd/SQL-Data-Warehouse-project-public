@@ -1,0 +1,20 @@
+table Origin
+	lineageTag: 3edf8ca2-6a1e-c14d-d6e9-1dd277ae1de6
+
+	column origin
+		dataType: string
+		lineageTag: 7337b283-1b14-99cd-da83-26fe5cdf44d4
+		summarizeBy: none
+		sourceColumn: origin
+
+	partition Origin = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database(MySqlServer, MySqlDatabase, [ReturnSingleDatabase=true]),
+				    Data = Source{[Schema=MySqlDatabase, Item="rpt_order_duration"]}[Data],
+				    Origins = Table.Distinct(Table.SelectColumns(Data, {"origin"})),
+				    Typed = Table.TransformColumnTypes(Origins, {{"origin", type text}})
+				in
+				    Typed
+

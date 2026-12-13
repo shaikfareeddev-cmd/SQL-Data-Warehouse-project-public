@@ -1,0 +1,132 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "beada92cc27eb226d067",
+  "position": {
+    "x": 660,
+    "y": 20,
+    "z": 0,
+    "width": 600,
+    "height": 680
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product"
+                    }
+                  },
+                  "Property": "product_id"
+                }
+              },
+              "queryRef": "Product.product_id",
+              "nativeQueryRef": "product_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product"
+                    }
+                  },
+                  "Property": "product_description"
+                }
+              },
+              "queryRef": "Product.product_description",
+              "nativeQueryRef": "product_description"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product"
+                    }
+                  },
+                  "Property": "product_group"
+                }
+              },
+              "queryRef": "Product.product_group",
+              "nativeQueryRef": "product_group"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pick Monthly"
+                    }
+                  },
+                  "Property": "Pick Lines"
+                }
+              },
+              "queryRef": "Pick Monthly.Pick Lines",
+              "nativeQueryRef": "Pick Lines"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pick Monthly"
+                    }
+                  },
+                  "Property": "Total Pick Volume"
+                }
+              },
+              "queryRef": "Pick Monthly.Total Pick Volume",
+              "nativeQueryRef": "Total Pick Volume"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Pick Monthly"
+                  }
+                },
+                "Property": "Pick Lines"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Products'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

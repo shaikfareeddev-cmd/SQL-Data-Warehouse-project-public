@@ -1,0 +1,25 @@
+relationship 056413b3-6c0b-0a51-634e-a1d3306c7718
+	fromColumn: 'Pick Monthly'.product_key
+	toColumn: Product.product_key
+
+relationship 97576f51-e516-77ba-0cc5-2b73644d27d4
+	fromColumn: 'Pick Monthly'.month_start
+	toColumn: Calendar.month_start
+
+relationship c75dfdd1-5a52-b065-a01b-3d0a5545a427
+	fromColumn: 'Order Duration'.month_start
+	toColumn: Calendar.month_start
+
+relationship ef826cf8-155d-3539-b13e-c83721b1e254
+	fromColumn: 'Pick Monthly'.origin
+	toColumn: Origin.origin
+
+relationship c0f88f90-56e9-0ebe-15cc-470e1a0de0c7
+	fromColumn: 'Order Duration'.origin
+	toColumn: Origin.origin
+
+relationship daa58181-6466-4004-9246-c211631658f7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.month_start
+	toColumn: LocalDateTable_e8a61905-c4e3-43bb-9283-95cd4463d665.Date
+

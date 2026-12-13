@@ -1,0 +1,19 @@
+# Raw and large data files (too big for GitHub)
+data/
+*.csv
+*.zip
+*.crdownload
+*.hyper
+*.tde
+
+# Course manual PDF
+*.pdf
+
+# Power BI local cache
+*.pbix.bak
+
+# Python / tools
+__pycache__/
+.venv/
+.env
+*.log

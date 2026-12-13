@@ -1,0 +1,73 @@
+table 'Order Duration'
+	lineageTag: afac2e9a-4bf3-e339-713c-dcd759e71134
+
+	measure 'Number of Picks' = SUM('Order Duration'[picks])
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 01a41320-82b5-e512-0794-9e76d63af94d
+
+	measure 'Avg Order Duration (min)' = DIVIDE(SUM('Order Duration'[total_duration_min]), [Number of Picks])
+		formatString: #,0.0
+		displayFolder: KPIs
+		lineageTag: 3797f96a-89b4-34fa-6e1f-24834da7048b
+
+	measure 'Avg Lines per Pick' = DIVIDE(SUM('Order Duration'[pick_lines]), [Number of Picks])
+		formatString: #,0.00
+		displayFolder: KPIs
+		lineageTag: d78fcded-7627-1d2c-4d16-022a6a748024
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 46b531f8-da22-aaa7-2d5c-f4c9ddfa4a50
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column origin
+		dataType: string
+		isHidden
+		lineageTag: 95f04ecc-799f-152a-e966-5ba1861897ac
+		summarizeBy: none
+		sourceColumn: origin
+
+	column duration_bucket
+		dataType: string
+		lineageTag: ae9b5f9c-af31-2fa6-ba82-c010411392ae
+		summarizeBy: none
+		sourceColumn: duration_bucket
+
+	column picks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8d5746a6-6ddc-d26f-5a2d-3111ad74f0b7
+		summarizeBy: sum
+		sourceColumn: picks
+
+	column total_duration_min
+		dataType: double
+		formatString: #,0
+		lineageTag: b7da5318-70db-bb45-6f49-31f1d25e1e9f
+		summarizeBy: sum
+		sourceColumn: total_duration_min
+
+	column pick_lines
+		dataType: int64
+		formatString: #,0
+		lineageTag: 806a738b-72a1-d814-1a9b-7df66725c001
+		summarizeBy: sum
+		sourceColumn: pick_lines
+
+	partition 'Order Duration' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database(MySqlServer, MySqlDatabase, [ReturnSingleDatabase=true]),
+				    Data = Source{[Schema=MySqlDatabase, Item="rpt_order_duration"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"month_start", "origin", "duration_bucket", "picks", "total_duration_min", "pick_lines"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"month_start", type date}, {"origin", type text}, {"duration_bucket", type text}, {"picks", Int64.Type}, {"total_duration_min", type number}, {"pick_lines", Int64.Type}})
+				in
+				    Typed
+

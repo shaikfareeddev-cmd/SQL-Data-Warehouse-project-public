@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Pick Monthly","Order Duration","Product","Calendar","Origin","MySqlServer","MySqlDatabase"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Pick Monthly'
+ref table 'Order Duration'
+ref table Product
+ref table Calendar
+ref table Origin
+ref table DateTableTemplate_1bf69947-5e03-444c-856b-fde609314f0d
+ref table LocalDateTable_e8a61905-c4e3-43bb-9283-95cd4463d665
+

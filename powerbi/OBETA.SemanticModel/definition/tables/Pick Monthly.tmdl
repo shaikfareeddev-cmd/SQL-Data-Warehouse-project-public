@@ -1,0 +1,78 @@
+table 'Pick Monthly'
+	lineageTag: 9300c5a2-7756-20e2-1375-a2101f841bf2
+
+	measure 'Total Pick Volume' = SUM('Pick Monthly'[pick_volume])
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 5fea2a86-9422-d537-ea68-f2c5e10e5724
+
+	measure 'Pick Lines' = SUM('Pick Monthly'[pick_lines])
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 8361aaa8-d5e9-989e-3686-037ea4d9555d
+
+	measure 'Avg Volume per Pick Line' = DIVIDE([Total Pick Volume], [Pick Lines])
+		formatString: #,0.0
+		displayFolder: KPIs
+		lineageTag: e026067e-9593-4360-635b-0cead906b3e3
+
+	measure 'Products Picked' = DISTINCTCOUNT('Pick Monthly'[product_key])
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 82c61294-4ceb-bed3-672a-fabac6ab2a1b
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 5f9832e7-ee94-ec74-af4c-8930195c3b6b
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_key
+		dataType: int64
+		isHidden
+		lineageTag: f56e205d-3288-4e9a-d245-4ff76c1979a4
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column origin
+		dataType: string
+		isHidden
+		lineageTag: 0c636418-2da6-356d-bfdb-b8e6456874c0
+		summarizeBy: none
+		sourceColumn: origin
+
+	column quantity_unit
+		dataType: string
+		lineageTag: 34d52b5b-6107-e4cd-fbca-375823f02602
+		summarizeBy: none
+		sourceColumn: quantity_unit
+
+	column pick_volume
+		dataType: double
+		formatString: #,0
+		lineageTag: 23066dd4-6039-c583-0a66-b622d34aad57
+		summarizeBy: sum
+		sourceColumn: pick_volume
+
+	column pick_lines
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2faea458-5f04-6e3a-f0cc-8ed543f7cc0c
+		summarizeBy: sum
+		sourceColumn: pick_lines
+
+	partition 'Pick Monthly' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database(MySqlServer, MySqlDatabase, [ReturnSingleDatabase=true]),
+				    Data = Source{[Schema=MySqlDatabase, Item="rpt_pick_monthly"]}[Data],
+				    Selected = Table.SelectColumns(Data, {"month_start", "product_key", "origin", "quantity_unit", "pick_volume", "pick_lines"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"month_start", type date}, {"product_key", Int64.Type}, {"origin", type text}, {"quantity_unit", type text}, {"pick_volume", type number}, {"pick_lines", Int64.Type}})
+				in
+				    Typed
+
